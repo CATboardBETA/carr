@@ -5,5 +5,6 @@
 
 mod bin_ops;
 mod connect_ops;
+mod math;
 mod shape_ops;
 mod view_ops;

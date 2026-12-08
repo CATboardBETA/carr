@@ -325,8 +325,8 @@ mod test {
         let b = Arr::<_, _, { &[3] }>::from([3, 2, 1]);
         let min = Arr::<_, _, { &[3] }>::from([&1, &2, &1]);
         let max = Arr::<_, _, { &[3] }>::from([&3, &2, &3]);
-        assert!(a.min(&b) == min);
-        assert!(a.max(&b) == max);
+        assert_eq!(a.min(&b), min);
+        assert_eq!(a.max(&b), max);
     }
 
     #[test]
@@ -343,7 +343,7 @@ mod test {
     fn clamp_ref() {
         let a = Arr::<_, _, { &[5] }>::from([1, 2, 3, 4, 5]);
         let expect = Arr::<_, _, { &[5] }>::from([&2, &2, &3, &4, &4]);
-        assert!(a.clamp(&2, &4) == expect);
+        assert_eq!(a.clamp(&2, &4), expect);
     }
 
     #[test]
